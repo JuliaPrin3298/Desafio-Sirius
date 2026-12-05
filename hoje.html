@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SIA · Hoje</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <!-- treinamento.css traz o que as telas compartilham (menu, topo, modal, toast); hoje.css traz o resto -->
+        <link rel="stylesheet" href="estilos/treinamento.css">
+        <link rel="stylesheet" href="estilos/hoje.css">
+    </head>
+    <body>
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="#fff"
+                        stroke="none"
+                    >
+                        <circle cx="6" cy="10" r="2"/>
+                        <circle cx="10" cy="6" r="2"/>
+                        <circle cx="14" cy="6" r="2"/>
+                        <circle cx="18" cy="10" r="2"/>
+                        <path d="M12 11c-3 0-5 2.5-5 4.5 0 1.6 1.3 2.5 2.7 2.5 1 0 1.5-.5 2.3-.5s1.3.5 2.3.5c1.4 0 2.7-.9 2.7-2.5 0-2-2-4-5-4z"/>
+                    </svg>
+                </div>
+                <div>
+                    <b>Vet Modelo</b>
+                    <span id="brandRole">Recepção · Vet Modelo</span>
+                </div>
+            </div>
+            <nav aria-label="Principal">
+                <a href="hoje.html" aria-current="page">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+                    </svg>Hoje
+                </a>
+                <a href="treinamento.html">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4c-4.4 0-8 3-8 7 0 2 1 3.8 2.5 5L5.5 20l4-1.8c.8.2 1.6.3 2.5.3 4.4 0 8-3 8-7s-3.6-7-8-7z"/>
+                    </svg>Conversas
+                    <span class="badge" id="navBadge">2</span>
+                </a>
+                <a href="#" data-toast="Esta tela não faz parte da simulação.">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3.5"/>
+                        <circle cx="17" cy="9" r="2.5"/>
+                        <path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 14.3c3-.3 5.5 1.4 5.5 4.7"/>
+                    </svg>Clientes
+                </a>
+                <a href="index.html">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="10" r="3"/>
+                        <path d="M6.5 18.5c1.5-2.5 3.3-3.5 5.5-3.5s4 1 5.500 3.500"/>
+                    </svg>Você
+                </a>
+            </nav>
+            <a class="sair" href="index.html">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 5v5a4 4 0 0 0 4 4h11m-4-4 4 4-4 4"/>
+                </svg>Sair da simulação
+            </a>
+            <div class="sia-box">
+                <svg class="star" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1c1 6 4 9 11 11-7 2-10 5-11 11-1-6-4-9-11-11C8 10 11 7 12 1z"/>
+                </svg>
+                <strong>SIA</strong>
+                Sistema Inteligente Adaptado ao Usuário desenvolvido por Bluevet
+            </div>
+        </aside>
+        <div class="shell">
+            <header class="topbar">
+                <div class="demo">
+                    <span>Demonstração · dados fictícios · entrar como:</span>
+                    <div class="seg" role="group" aria-label="Entrar como">
+                        <button data-role="Recepção" aria-pressed="true">Recepção</button>
+                        <button data-role="Gestão" aria-pressed="false">Gestão</button>
+                    </div>
+                </div>
+                <div class="slogan">Cuidado de perto, todo dia.</div>
+                <button class="chegar" id="chegar">○ Chegar cliente</button>
+            </header>
+            <main class="hoje">
+                <div class="hoje-grid">
+                    <section>
+                        <p class="saud" id="saud"></p>
+                        <h1 id="titulo"></h1>
+                        <button class="novo" id="novo">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14"/>
+                            </svg>Novo atendimento
+                        </button>
+                        <div class="cards2">
+                            <div class="mini" id="cardFila"></div>
+                            <div class="mini sec" id="cardResp"></div>
+                        </div>
+                        <h2 class="fila-t">Na fila · por ordem de espera</h2>
+                        <ul class="fila" id="fila"></ul>
+                    </section>
+                    <aside class="lateral">
+                        <section class="box" id="ficha" aria-label="Ficha do cliente"></section>
+                        <section class="box" id="central" aria-label="Central de atendimentos"></section>
+                    </aside>
+                </div>
+            </main>
+        </div>
+        <div class="overlay" id="overlay" hidden>
+            <div
+                class="modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="mTitulo"
+            >
+                <header>
+                    <h2 id="mTitulo">Novo atendimento</h2>
+                    <button class="x" id="mFechar" aria-label="Fechar">✕</button>
+                </header>
+                <p class="sub">Cadastre o cliente e registre o motivo do atendimento.</p>
+                <hr>
+                <label id="lCanal">Canal de atendimento *</label>
+                <div class="canais" role="group" aria-labelledby="lCanal">
+                    <button
+                        type="button"
+                        class="canal"
+                        data-canal="tel"
+                        aria-pressed="true"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+                        </svg>Telefone
+                    </button>
+                    <button
+                        type="button"
+                        class="canal"
+                        data-canal="pres"
+                        aria-pressed="false"
+                    >
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 11 12 4l9 7M5 10v10h14V10M12 13v4m-2-2h4"/>
+                        </svg>Presencial
+                    </button>
+                </div>
+                <div class="grid2">
+                    <div>
+                        <label for="nome">Nome completo *</label>
+                        <input
+                            id="nome"
+                            type="text"
+                            placeholder="Ex.: Ana Souza"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div>
+                        <label for="fone">Telefone</label>
+                        <input
+                            id="fone"
+                            type="tel"
+                            placeholder="(00) 00000-0000"
+                            inputmode="numeric"
+                        >
+                    </div>
+                    <div>
+                        <label for="pet">Nome do pet (opcional)</label>
+                        <input
+                            id="pet"
+                            type="text"
+                            placeholder="Ex.: Luna"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div>
+                        <label for="motivo">Motivo do atendimento *</label>
+                        <select id="motivo">
+                            <option value="">Selecione o motivo</option>
+                            <option>Consulta</option>
+                            <option>Vacina</option>
+                            <option>Exame</option>
+                            <option>Cirurgia ou retorno</option>
+                            <option>Banho e tosa</option>
+                            <option>Dúvida ou preço</option>
+                            <option>Reclamação</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+                </div>
+                <label for="obs">Observações (opcional)</label>
+                <textarea id="obs" rows="3" placeholder="Descreva brevemente o que o cliente precisa."></textarea>
+                <hr>
+                <footer class="rod">
+                    <small>* Campos obrigatórios</small>
+                    <button class="canc" id="mCancelar">Cancelar</button>
+                    <button class="primary" id="mRegistrar" disabled>Registrar atendimento</button>
+                </footer>
+            </div>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <script src="scripts/hoje.js"></script>
+    </body>
+</html>
