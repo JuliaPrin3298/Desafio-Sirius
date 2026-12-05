@@ -81,3 +81,6 @@ document.querySelectorAll("nav a").forEach((a) =>
 );
 
 renderEtapas();
+
+// Ir para a Área de Treinamento
+$("#treino").addEventListener("click", () => (location.href = "treinamento.html"));
