@@ -82,7 +82,7 @@ const INTENTS = [["consulta", "Consulta"], ["vacina", "Vacina"], ["exame", "Exam
 const TODAS = [...INTENTS, ...TAGS];
 const tagChips = (c) => c.tags.map((id) => { const t = TODAS.find((x) => x.id === id); return `<span class="tg ${t.cls}">${t.nome}</span>`; }).join("");
 
-const estado = { aba: "mine", busca: "", sel: 1, semSia: false, chegada: 0, painel: window.innerWidth > 1180, menuTag: false };
+const estado = { aba: "mine", busca: "", sel: 1, semSia: false, chegada: 0, painel: window.innerWidth > 1180, menuTag: false, verChat: false };
 const atual = () => conversas.find((c) => c.id === estado.sel);
 const ultima = (c) => c.msgs[c.msgs.length - 1];
 
@@ -176,15 +176,17 @@ function renderChat() {
     if (antigo && estado.ultimo) rascunhos[estado.ultimo] = antigo.value;
     estado.ultimo = c ? c.id : null;
     if (!c) {
+        estado.verChat = false;
         el.className = "chat vazio";
         el.innerHTML = "<p>Selecione uma conversa para começar o atendimento.</p>";
         return;
     }
-    el.className = "chat" + (estado.semSia ? " sem-sia" : "");
+    el.className = "chat" + (estado.semSia ? " sem-sia" : "") + (estado.painel ? " com-painel" : "");
     const A = c.adapt && (c.adapt.dinamico ? adaptDin(c) : c.adapt);
     const ticks = (m) => (m.de === "out" ? " ✓✓" : "");
     el.innerHTML = `
     <div class="ch">
+    <button class="back" data-a="voltar" aria-label="Voltar para as conversas"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
       <span class="av" style="background:${c.cor}">${c.ini}</span>
       <div><div class="nm"><b>${esc(c.nome)}</b><span class="tag">WhatsApp Vet Modelo</span><span class="tag gray">${c.dono === "mine" ? "Você" : "Fila"}</span></div>
       <small>${c.fone}</small></div>
@@ -267,6 +269,7 @@ function finalizar() {
     conversas.splice(conversas.indexOf(c), 1);
     const prox = conversas.find((x) => estado.aba === "todas" || x.dono === estado.aba);
     estado.sel = prox ? prox.id : null;
+    estado.verChat = false;
     atualizar();
     return true;
 }
@@ -277,6 +280,7 @@ const acoes = {
     adaptar() { atual().adapt.seguindo = true; atualizar(); toast("A SIA vai acompanhar esta conversa."); },
     ajustar() { toast("Orientação ajustada para este atendimento."); },
     transferir() { toast("Atendimento transferido para a Gestão."); },
+    voltar() { estado.verChat = false; vista(); },
     painel() { estado.painel = !estado.painel; renderChat(); },
     rapida() { const i = $("#msg"); i.value = "Olá! Tudo bem? Como posso ajudar?"; i.focus(); },
     anexo() { toast("Anexos não estão disponíveis na simulação."); },
@@ -284,7 +288,9 @@ const acoes = {
     menutag() { estado.menuTag = !estado.menuTag; renderChat(); },
 };
 
-function atualizar() { renderLista(); renderChat(); }
+// No celular a tela mostra a lista OU o chat (o CSS usa a classe em-chat)
+function vista() { $(".app").classList.toggle("em-chat", estado.verChat && !!atual()); }
+function atualizar() { renderLista(); renderChat(); vista(); }
 
 /* ---------- Eventos ---------- */
 $("#chat").addEventListener("click", (e) => {
@@ -296,6 +302,7 @@ $("#items").addEventListener("click", (e) => {
     const b = e.target.closest(".item");
     if (!b) return;
     estado.sel = +b.dataset.id;
+    estado.verChat = true;
     atualizar();
 });
 

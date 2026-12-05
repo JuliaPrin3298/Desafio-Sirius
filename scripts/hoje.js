@@ -96,7 +96,8 @@ function render() {
       <small>meta: 1ª resposta em até 10 min</small></div>
     <div class="rec"><h4>Atendimentos recentes</h4><ul>${recentes.slice(0, 5).map((x) => `<li>${I[x.canal]}<div><b>${esc(x.nome)}</b><small>${CANAIS[x.canal]} · ${esc(x.motivo)}</small></div><span class="st2 st-${x.st}">${STATUS[x.st]}</span></li>`).join("")}</ul></div>`;
 
-    $("#navBadge").textContent = fila.length;
+    const badge = $("#navBadge");
+    if (badge) badge.textContent = fila.length;
 }
 
 /* ---------- Ações ---------- */

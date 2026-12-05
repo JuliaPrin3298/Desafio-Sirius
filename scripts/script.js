@@ -74,7 +74,7 @@ function toast(msg) {
 document.querySelectorAll("[data-toast]").forEach((b) =>
     b.addEventListener("click", () => toast(b.dataset.toast))
 );
-document.querySelectorAll("nav a").forEach((a) =>
+document.querySelectorAll('nav a[href="#"]').forEach((a) =>
     a.addEventListener("click", (e) => e.preventDefault())
 );
 

@@ -600,6 +600,12 @@ h1 .rust {
     }
 }
 
+@media (max-width:900px) {
+    main.hoje {
+        padding: 16px 14px 24px
+    }
+}
+
 @media (max-width:700px) {
 
     .cards2,
@@ -609,6 +615,68 @@ h1 .rust {
     }
 
     h1 {
-        font-size: 24px
+        font-size: 22px
+    }
+
+    .novo {
+        width: 100%;
+        justify-content: center
+    }
+
+    .mini {
+        padding: 16px
+    }
+
+    .mini .row {
+        flex-wrap: wrap
+    }
+
+    .mini .row>div {
+        flex: 1 1 140px;
+        min-width: 0
+    }
+
+    .fila-t {
+        font-size: 20px
+    }
+
+    .fi {
+        gap: 12px;
+        padding: 14px
+    }
+
+    .fi b {
+        font-size: 16px
+    }
+
+    .fi .topo {
+        flex-wrap: wrap;
+        row-gap: 2px
+    }
+
+    .box {
+        padding: 16px
+    }
+
+    /* Janela "Novo atendimento" */
+    .modal input[type=text],
+    .modal input[type=tel] {
+        font-size: 16px
+    }
+
+    .rod {
+        flex-wrap: wrap
+    }
+
+    .rod small {
+        flex: 1 1 100%;
+        margin-right: 0
+    }
+
+    .rod .canc,
+    .rod .primary {
+        flex: 1;
+        padding-left: 12px;
+        padding-right: 12px
     }
 }
