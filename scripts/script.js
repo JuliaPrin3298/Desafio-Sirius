@@ -3,7 +3,6 @@ const etapas = [
     { titulo: "Responder uma conversa", feito: true },
     { titulo: "Classificar um atendimento", feito: true },
     { titulo: "Identificar oportunidades de retorno", feito: false },
-    { titulo: "Conhecer os recursos de gestão", feito: false },
 ];
 
 const $ = (s) => document.querySelector(s);
@@ -62,7 +61,6 @@ $("#sairSia").addEventListener("click", () => {
     t.dispatchEvent(new Event("change"));
     toast("Você saiu do SIA.");
 });
-$("#sair").addEventListener("click", () => toast("Sessão encerrada (demonstração)."));
 
 // Toasts simples
 let timer;
